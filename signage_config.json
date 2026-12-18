@@ -1,0 +1,158 @@
+{
+  "version": 3,
+  "updatedAt": "2026-12-18T06:19:01.820Z",
+  "settings": {
+    "autoHideSeconds": 3,
+    "order": "random",
+    "slideDuration": 3,
+    "transitionEffect": "fade",
+    "targetWidth": 1920,
+    "targetHeight": 1080,
+    "fitMode": "fit-blur",
+    "bgmMode": "video",
+    "bgmOrder": "random",
+    "bgmLoop": true,
+    "bgmVolume": 0.7,
+    "showClock": false,
+    "showTicker": false,
+    "tickerText": "ยินดีต้อนรับสู่ 1Moby Digital Signage",
+    "lockType": "pattern",
+    "pinCode": null
+  },
+  "presets": [
+    {
+      "id": "preset-1797481045337-tqih",
+      "name": "ทดสอบ",
+      "updatedAt": "2026-12-17T04:17:25.337Z",
+      "settings": {
+        "autoHideSeconds": 3,
+        "order": "random",
+        "slideDuration": 3,
+        "transitionEffect": "fade",
+        "targetWidth": 1920,
+        "targetHeight": 1080,
+        "fitMode": "fit-blur",
+        "bgmMode": "video",
+        "bgmOrder": "random",
+        "bgmLoop": true,
+        "bgmVolume": 0.7,
+        "showClock": false,
+        "showTicker": false,
+        "tickerText": "ยินดีต้อนรับสู่ 1Moby Digital Signage"
+      }
+    }
+  ],
+  "activePresetId": "preset-1797481045337-tqih",
+  "mediaItemsMeta": [
+    {
+      "id": "media-1797573906913-0-dg5e",
+      "name": "Image_3B623303-675D-457B-B37F-9C58231619A7",
+      "type": "image",
+      "videoId": null,
+      "url": null,
+      "customDuration": null,
+      "customFitMode": null,
+      "effect": "none",
+      "effectScale": 1,
+      "effectOpacity": 0.85,
+      "textOverlay": {
+        "text": "",
+        "effect": "none",
+        "position": "bottom",
+        "color": "#ffffff",
+        "showBg": true,
+        "sizeScale": 1,
+        "opacity": 1,
+        "speed": 1
+      }
+    },
+    {
+      "id": "media-1797573906923-1-gfc9",
+      "name": "Image_3712181A-E986-463B-B7E5-6F018629C9A6",
+      "type": "image",
+      "videoId": null,
+      "url": null,
+      "customDuration": null,
+      "customFitMode": null,
+      "effect": "none",
+      "effectScale": 1,
+      "effectOpacity": 0.85,
+      "textOverlay": {
+        "text": "",
+        "effect": "none",
+        "position": "bottom",
+        "color": "#ffffff",
+        "showBg": true,
+        "sizeScale": 1,
+        "opacity": 1
+      }
+    },
+    {
+      "id": "media-1797573978787-0-sm5p",
+      "name": "S__78536716",
+      "type": "image",
+      "videoId": null,
+      "url": null,
+      "customDuration": null,
+      "customFitMode": null,
+      "effect": "none",
+      "effectScale": 1,
+      "effectOpacity": 0.85,
+      "textOverlay": {
+        "text": "",
+        "effect": "none",
+        "position": "bottom",
+        "color": "#ffffff",
+        "showBg": true,
+        "sizeScale": 1,
+        "opacity": 1,
+        "speed": 1
+      }
+    },
+    {
+      "id": "yt-1797574729957-fcz5",
+      "name": "Sodapop",
+      "type": "youtube",
+      "videoId": "983bBbJx0Mk",
+      "url": "https://www.youtube.com/watch?v=983bBbJx0Mk",
+      "customDuration": null,
+      "customFitMode": null,
+      "effect": "none",
+      "effectScale": 1,
+      "effectOpacity": 0.85,
+      "textOverlay": {
+        "text": "",
+        "effect": "none",
+        "position": "bottom",
+        "color": "#ffffff",
+        "showBg": true,
+        "sizeScale": 1,
+        "opacity": 1,
+        "speed": 1
+      }
+    }
+  ],
+  "bgmYouTubeTracks": [
+    {
+      "id": "bgm-yt-1797573772678-kuyk",
+      "name": "Kpop",
+      "videoId": "D968qfUZMUE",
+      "url": "https://www.youtube.com/watch?v=D968qfUZMUE&list=PLOHoVaTp8R7ccrQM3EpCTVDdwHhXrJhXS",
+      "enabled": true
+    },
+    {
+      "id": "bgm-yt-1797573751739-vq7z",
+      "name": "เพลงดังยุค 90",
+      "videoId": "bLFUt_CLhZg",
+      "url": "https://www.youtube.com/watch?v=bLFUt_CLhZg&list=PLOqhkzCBFeFIx_-71d-9WdfkBWmOVUJuh",
+      "enabled": true
+    },
+    {
+      "id": "bgm-yt-1797309145033-p4f5",
+      "name": "Golden",
+      "videoId": "yebNIHKAC4A",
+      "url": "https://www.youtube.com/watch?v=yebNIHKAC4A",
+      "enabled": true
+    }
+  ]
+}
