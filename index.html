@@ -566,546 +566,465 @@
                     </div>
                 </div>
 
-                <!-- 2. Shared Resolution & Fit Mode Card -->
+                <!-- 2. Target Resolution & Fit Mode Card -->
                 <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-4">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between gap-2">
                         <h2 class="text-sm font-semibold text-zinc-200 flex items-center gap-2">
-                            <i data-lucide="scaling" class="w-4 h-4 text-purple-400"></i>
+                            <i data-lucide="crop" class="w-4 h-4 text-purple-400"></i>
                             <span>2. ตั้งค่าขนาดเป้าหมาย & การจัดวาง (ใช้ทั้งแปลงไฟล์และแสดงเต็มจอ)</span>
                         </h2>
-                        <span id="detected-screen-badge" class="text-[11px] text-emerald-400 font-medium">จอปัจจุบัน: กำลังตรวจจับ...</span>
+                        <span id="detected-screen-badge" class="text-[11px] font-mono text-emerald-400">จอปัจจุบัน: 1920×1080</span>
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                        <button id="btn-preset-autodetect" onclick="applyDetectedScreenPreset(this)" class="preset-btn py-2.5 px-3 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 text-left transition flex flex-col justify-between">
-                            <span class="flex items-center justify-between w-full">
-                                <span id="autodetect-res-label" class="font-bold text-emerald-400">Auto Detect</span>
+                        <button type="button" onclick="applyDetectedScreenPreset(this)" class="preset-btn p-2.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-left transition">
+                            <div class="flex items-center justify-between">
+                                <span id="autodetect-res-label" class="text-xs font-bold text-emerald-400 font-mono">1920 × 1080</span>
                                 <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">จอนี้</span>
-                            </span>
-                            <span class="text-[11px] opacity-80 mt-0.5">ขนาดหน้าจอปัจจุบัน</span>
+                            </div>
+                            <p class="text-[11px] text-zinc-400 mt-0.5">ขนาดหน้าจอปัจจุบัน</p>
                         </button>
-
-                        <button id="btn-preset-720x1280" onclick="setTargetResolution(720, 1280, this)" class="preset-btn py-2.5 px-3 rounded-xl border border-blue-500 bg-blue-600/15 text-xs font-medium text-blue-300 text-left transition">
-                            <div class="font-bold">720 × 1280</div>
-                            <div class="text-[11px] opacity-80">แนวตั้งมาตรฐาน (9:16)</div>
+                        <button type="button" onclick="setTargetResolution(720, 1280, this)" class="preset-btn p-2.5 rounded-xl border border-blue-500 bg-blue-600/20 text-blue-300 font-semibold text-left transition">
+                            <div class="text-xs font-bold font-mono">720 × 1280</div>
+                            <p class="text-[11px] opacity-80 mt-0.5">แนวตั้งมาตรฐาน (9:16)</p>
                         </button>
-
-                        <button onclick="setTargetResolution(1080, 1920, this)" class="preset-btn py-2.5 px-3 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 text-left transition">
-                            <div class="font-bold">1080 × 1920</div>
-                            <div class="text-[11px] opacity-70">Full HD แนวตั้ง</div>
+                        <button type="button" onclick="setTargetResolution(1080, 1920, this)" class="preset-btn p-2.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-left transition">
+                            <div class="text-xs font-bold font-mono">1080 × 1920</div>
+                            <p class="text-[11px] text-zinc-400 mt-0.5">Full HD แนวตั้ง</p>
                         </button>
-
-                        <button onclick="setTargetResolution(1280, 720, this)" class="preset-btn py-2.5 px-3 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 text-left transition">
-                            <div class="font-bold">1280 × 720</div>
-                            <div class="text-[11px] opacity-70">แนวนอน HD (16:9)</div>
+                        <button type="button" onclick="setTargetResolution(1280, 720, this)" class="preset-btn p-2.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-left transition">
+                            <div class="text-xs font-bold font-mono">1280 × 720</div>
+                            <p class="text-[11px] text-zinc-400 mt-0.5">แนวนอน HD (16:9)</p>
                         </button>
-
-                        <button onclick="enableCustomResolution(this)" class="preset-btn py-2.5 px-3 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 text-left transition sm:col-span-2">
-                            <div class="font-bold">กำหนดขนาดเอง</div>
-                            <div class="text-[11px] opacity-70">ระบุกว้าง × สูง (px)</div>
+                        <button type="button" onclick="enableCustomResolution(this)" class="preset-btn col-span-2 p-2.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-left transition">
+                            <div class="text-xs font-bold">กำหนดขนาดเอง</div>
+                            <p class="text-[11px] text-zinc-400 mt-0.5">ระบุกว้าง × สูง (px)</p>
                         </button>
                     </div>
 
                     <div id="custom-res-inputs" class="hidden grid-cols-2 gap-3 pt-1">
                         <div>
-                            <label class="text-xs text-zinc-400 mb-1 block">ความกว้าง (Width px)</label>
-                            <input id="custom-width" type="number" value="720" min="100" max="4096" oninput="updateResizerPreview()" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
+                            <label class="text-[11px] text-zinc-400 block mb-1">ความกว้าง (Width px)</label>
+                            <input id="custom-width" type="number" min="100" max="4096" value="720" oninput="updateResizerPreview()" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
                         </div>
                         <div>
-                            <label class="text-xs text-zinc-400 mb-1 block">ความสูง (Height px)</label>
-                            <input id="custom-height" type="number" value="1280" min="100" max="4096" oninput="updateResizerPreview()" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
+                            <label class="text-[11px] text-zinc-400 block mb-1">ความสูง (Height px)</label>
+                            <input id="custom-height" type="number" min="100" max="4096" value="1280" oninput="updateResizerPreview()" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
                         </div>
                     </div>
 
                     <div class="space-y-2 pt-2 border-t border-zinc-800/80">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <label class="text-xs font-medium text-zinc-400">โหมดการจัดวางภาพ/วิดีโอ</label>
-                            <div class="inline-flex rounded-xl bg-zinc-950 p-0.5 border border-zinc-800">
-                                <button type="button" id="btn-fit-scope-all" onclick="setFitModeScope('all')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-600 text-white transition">
-                                    ภาพทั้งหมด
-                                </button>
-                                <button type="button" id="btn-fit-scope-single" onclick="setFitModeScope('single')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-zinc-400 hover:text-white transition">
-                                    เฉพาะภาพนี้
-                                </button>
+                            <label class="text-xs font-medium text-zinc-300">โหมดการจัดวางภาพ/วิดีโอ</label>
+                            <div class="inline-flex rounded-xl bg-zinc-950 p-1 border border-zinc-800">
+                                <button id="btn-fit-scope-all" type="button" onclick="setFitModeScope('all')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-600 text-white transition">ภาพทั้งหมด</button>
+                                <button id="btn-fit-scope-single" type="button" onclick="setFitModeScope('single')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-zinc-400 hover:text-white transition">เฉพาะภาพนี้</button>
                             </div>
                         </div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            <button onclick="setFitMode('cover', this)" data-fit="cover" class="fit-btn py-2 px-2.5 rounded-xl border border-blue-500 bg-blue-600/15 text-xs font-medium text-blue-300 transition">
-                                เต็มจอ (Crop)
-                            </button>
-                            <button onclick="setFitMode('fit-blur', this)" data-fit="fit-blur" class="fit-btn py-2 px-2.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">
-                                พอดี+พื้นเบลอ
-                            </button>
-                            <button onclick="setFitMode('contain', this)" data-fit="contain" class="fit-btn py-2 px-2.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">
-                                พอดี+ขอบดำ
-                            </button>
-                            <button onclick="setFitMode('stretch', this)" data-fit="stretch" class="fit-btn py-2 px-2.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">
-                                ยืดเต็ม (Stretch)
-                            </button>
+                            <button type="button" data-fit="cover" onclick="setFitMode('cover', this)" class="fit-btn py-2 px-2 rounded-xl border border-blue-500 bg-blue-600/20 text-blue-300 text-xs font-semibold transition">เต็มจอ (Crop)</button>
+                            <button type="button" data-fit="fit-blur" onclick="setFitMode('fit-blur', this)" class="fit-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-zinc-300 text-xs font-medium transition">พอดี+พื้นเบลอ</button>
+                            <button type="button" data-fit="contain" onclick="setFitMode('contain', this)" class="fit-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-zinc-300 text-xs font-medium transition">พอดี+ขอบดำ</button>
+                            <button type="button" data-fit="stretch" onclick="setFitMode('stretch', this)" class="fit-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-zinc-300 text-xs font-medium transition">ยืดเต็ม (Stretch)</button>
                         </div>
-                        <p id="fit-scope-hint" class="text-[11px] text-zinc-400">กำลังตั้งค่าโหมดการจัดวางให้กับ <span class="text-blue-400 font-medium">ภาพและวิดีโอทั้งหมด</span></p>
+                        <p id="fit-scope-hint" class="text-[11px] text-zinc-500">กำลังตั้งค่าโหมดการจัดวางให้กับ <span class="text-blue-400 font-medium">ภาพและวิดีโอทั้งหมด</span></p>
                     </div>
                 </div>
 
-                <!-- 3. Fullscreen Playback, Transitions, Widgets & Portable Config Card -->
+                <!-- 3. Fullscreen Playback, Transition, Widgets & Portable Config Card -->
                 <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-4">
                     <h2 class="text-sm font-semibold text-zinc-200 flex items-center gap-2">
-                        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-emerald-400"></i>
+                        <i data-lucide="sliders" class="w-4 h-4 text-emerald-400"></i>
                         <span>3. ตั้งค่าการแสดงเต็มจอ, เอฟเฟกต์เปลี่ยนภาพ, วิดเจ็ต & แฟ้ม Config</span>
                     </h2>
 
-                    <div class="space-y-2">
+                    <!-- Auto-Hide Timer -->
+                    <div class="space-y-1.5">
                         <div class="flex items-center justify-between">
                             <label class="text-xs font-medium text-zinc-400">เวลาซ่อนเมนูอัตโนมัติเมื่อเปิดเต็มจอ</label>
                             <span id="autohide-status-label" class="text-xs font-semibold text-blue-400">3 วินาที</span>
                         </div>
-                        <div class="grid grid-cols-3 sm:grid-cols-7 gap-2">
-                            <button onclick="setAutoHideTimer(3, this)" data-autohide-btn="3" class="autohide-btn py-2 px-2 rounded-xl border border-blue-500 bg-blue-600/20 text-xs font-semibold text-blue-300 transition">3 วิ</button>
-                            <button onclick="setAutoHideTimer(15, this)" data-autohide-btn="15" class="autohide-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">15 วิ</button>
-                            <button onclick="setAutoHideTimer(30, this)" data-autohide-btn="30" class="autohide-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">30 วิ</button>
-                            <button onclick="setAutoHideTimer(60, this)" data-autohide-btn="60" class="autohide-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">1 นาที</button>
-                            <button onclick="setAutoHideTimer(300, this)" data-autohide-btn="300" class="autohide-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">5 นาที</button>
-                            <button onclick="setAutoHideTimer(900, this)" data-autohide-btn="900" class="autohide-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">15 นาที</button>
-                            <button onclick="setAutoHideTimer(0, this)" data-autohide-btn="0" class="autohide-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">ไม่ซ่อน</button>
+                        <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
+                            <button type="button" data-autohide-btn="3" onclick="setAutoHideTimer(3, this)" class="autohide-btn py-1.5 rounded-xl border border-blue-500 bg-blue-600/20 text-blue-300 text-xs font-semibold transition">3 วิ</button>
+                            <button type="button" data-autohide-btn="15" onclick="setAutoHideTimer(15, this)" class="autohide-btn py-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-zinc-300 text-xs transition">15 วิ</button>
+                            <button type="button" data-autohide-btn="30" onclick="setAutoHideTimer(30, this)" class="autohide-btn py-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-zinc-300 text-xs transition">30 วิ</button>
+                            <button type="button" data-autohide-btn="60" onclick="setAutoHideTimer(60, this)" class="autohide-btn py-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-zinc-300 text-xs transition">1 นาที</button>
+                            <button type="button" data-autohide-btn="300" onclick="setAutoHideTimer(300, this)" class="autohide-btn py-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-zinc-300 text-xs transition">5 นาที</button>
+                            <button type="button" data-autohide-btn="900" onclick="setAutoHideTimer(900, this)" class="autohide-btn py-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-zinc-300 text-xs transition">15 นาที</button>
+                            <button type="button" data-autohide-btn="0" onclick="setAutoHideTimer(0, this)" class="autohide-btn py-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-zinc-300 text-xs transition">ไม่ซ่อน</button>
                         </div>
                     </div>
 
+                    <!-- Playback Order & Slide Duration -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-zinc-800/80">
-                        <div class="space-y-2">
-                            <label class="text-xs font-medium text-zinc-400 block">ลำดับการเล่น</label>
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-medium text-zinc-400">ลำดับการเล่น</label>
                             <div class="grid grid-cols-2 gap-2">
-                                <button onclick="setPlaybackOrder('sequential', this)" data-order-btn="sequential" class="order-btn py-2.5 px-3 rounded-xl border border-blue-500 bg-blue-600/20 text-xs font-semibold text-blue-300 flex items-center justify-center gap-1.5 transition">
-                                    <i data-lucide="list-ordered" class="w-4 h-4"></i>
+                                <button type="button" data-order-btn="sequential" onclick="setPlaybackOrder('sequential', this)" class="order-btn py-2 px-3 rounded-xl border border-blue-500 bg-blue-600/20 text-blue-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                                    <i data-lucide="list-ordered" class="w-3.5 h-3.5"></i>
                                     <span>เรียงลำดับ</span>
                                 </button>
-                                <button onclick="setPlaybackOrder('random', this)" data-order-btn="random" class="order-btn py-2.5 px-3 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 flex items-center justify-center gap-1.5 transition">
-                                    <i data-lucide="shuffle" class="w-4 h-4"></i>
+                                <button type="button" data-order-btn="random" onclick="setPlaybackOrder('random', this)" class="order-btn py-2 px-3 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-zinc-300 text-xs font-medium flex items-center justify-center gap-1.5 transition">
+                                    <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
                                     <span>สุ่ม (Random)</span>
                                 </button>
                             </div>
                         </div>
-
-                        <div class="space-y-2">
+                        <div class="space-y-1.5">
                             <div class="flex items-center justify-between">
                                 <label class="text-xs font-medium text-zinc-400">สลับภาพอัตโนมัติ (ค่าเริ่มต้น)</label>
-                                <span id="slide-duration-status-label" class="text-[11px] font-semibold text-blue-400">15 วิ</span>
+                                <span id="slide-duration-status-label" class="text-xs font-semibold text-blue-400">15 วิ</span>
                             </div>
-                            <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
-                                <button onclick="setSlideDuration(3, this)" data-duration-btn="3" class="duration-btn py-2 px-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">3 วิ</button>
-                                <button onclick="setSlideDuration(5, this)" data-duration-btn="5" class="duration-btn py-2 px-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">5 วิ</button>
-                                <button onclick="setSlideDuration(15, this)" data-duration-btn="15" class="duration-btn py-2 px-1.5 rounded-xl border border-blue-500 bg-blue-600/20 text-xs font-semibold text-blue-300 transition">15 วิ</button>
-                                <button onclick="setSlideDuration(30, this)" data-duration-btn="30" class="duration-btn py-2 px-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">30 วิ</button>
-                                <button onclick="setSlideDuration(60, this)" data-duration-btn="60" class="duration-btn py-2 px-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">1 นาที</button>
-                                <button onclick="promptCustomDefaultSlideDuration(this)" data-duration-btn="custom" class="duration-btn py-2 px-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">กำหนดเอง</button>
-                                <button onclick="setSlideDuration(0, this)" data-duration-btn="0" class="duration-btn py-2 px-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">กดเอง</button>
+                            <div class="grid grid-cols-7 gap-1">
+                                <button type="button" data-duration-btn="3" onclick="setSlideDuration(3, this)" class="duration-btn py-1.5 rounded-lg border border-zinc-700 bg-zinc-950/60 text-[11px] text-zinc-300">3 วิ</button>
+                                <button type="button" data-duration-btn="5" onclick="setSlideDuration(5, this)" class="duration-btn py-1.5 rounded-lg border border-zinc-700 bg-zinc-950/60 text-[11px] text-zinc-300">5 วิ</button>
+                                <button type="button" data-duration-btn="15" onclick="setSlideDuration(15, this)" class="duration-btn py-1.5 rounded-lg border border-blue-500 bg-blue-600/20 text-[11px] text-blue-300 font-semibold">15 วิ</button>
+                                <button type="button" data-duration-btn="30" onclick="setSlideDuration(30, this)" class="duration-btn py-1.5 rounded-lg border border-zinc-700 bg-zinc-950/60 text-[11px] text-zinc-300">30 วิ</button>
+                                <button type="button" data-duration-btn="60" onclick="setSlideDuration(60, this)" class="duration-btn py-1.5 rounded-lg border border-zinc-700 bg-zinc-950/60 text-[11px] text-zinc-300">1 นาที</button>
+                                <button type="button" data-duration-btn="custom" onclick="promptCustomDefaultSlideDuration()" class="duration-btn py-1.5 rounded-lg border border-zinc-700 bg-zinc-950/60 text-[10px] text-zinc-300">กำหนดเอง</button>
+                                <button type="button" data-duration-btn="0" onclick="setSlideDuration(0, this)" class="duration-btn py-1.5 rounded-lg border border-zinc-700 bg-zinc-950/60 text-[10px] text-zinc-300">กดเอง</button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Slide Transition Effect -->
-                    <div class="space-y-2 pt-2 border-t border-zinc-800/80">
-                        <label class="text-xs font-medium text-zinc-400 block">เอฟเฟกต์เปลี่ยนภาพ (Slide Transition)</label>
+                    <!-- Slide Transition -->
+                    <div class="space-y-1.5 pt-2 border-t border-zinc-800/80">
+                        <label class="text-xs font-medium text-zinc-400">เอฟเฟกต์เปลี่ยนภาพ (Slide Transition)</label>
                         <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-                            <button type="button" onclick="setSlideTransition('none', this)" data-trans-btn="none" class="trans-btn py-2 px-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">ไม่มี</button>
-                            <button type="button" onclick="setSlideTransition('fade', this)" data-trans-btn="fade" class="trans-btn py-2 px-1.5 rounded-xl border border-blue-500 bg-blue-600/20 text-xs font-semibold text-blue-300 transition">จางเข้า</button>
-                            <button type="button" onclick="setSlideTransition('slide', this)" data-trans-btn="slide" class="trans-btn py-2 px-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">สไลด์</button>
-                            <button type="button" onclick="setSlideTransition('zoom', this)" data-trans-btn="zoom" class="trans-btn py-2 px-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">ซูมเข้า</button>
-                            <button type="button" onclick="setSlideTransition('flip', this)" data-trans-btn="flip" class="trans-btn py-2 px-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">พลิกภาพ</button>
-                            <button type="button" onclick="setSlideTransition('random', this)" data-trans-btn="random" class="trans-btn py-2 px-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition">สุ่ม</button>
+                            <button type="button" data-trans-btn="none" onclick="setSlideTransition('none', this)" class="trans-btn py-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 text-xs text-zinc-300">ไม่มี</button>
+                            <button type="button" data-trans-btn="fade" onclick="setSlideTransition('fade', this)" class="trans-btn py-1.5 rounded-xl border border-blue-500 bg-blue-600/20 text-blue-300 text-xs font-semibold">จางเข้า</button>
+                            <button type="button" data-trans-btn="slide" onclick="setSlideTransition('slide', this)" class="trans-btn py-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 text-xs text-zinc-300">สไลด์</button>
+                            <button type="button" data-trans-btn="zoom" onclick="setSlideTransition('zoom', this)" class="trans-btn py-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 text-xs text-zinc-300">ซูมเข้า</button>
+                            <button type="button" data-trans-btn="flip" onclick="setSlideTransition('flip', this)" class="trans-btn py-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 text-xs text-zinc-300">พลิกภาพ</button>
+                            <button type="button" data-trans-btn="random" onclick="setSlideTransition('random', this)" class="trans-btn py-1.5 rounded-xl border border-zinc-700 bg-zinc-950/60 text-xs text-zinc-300">สุ่ม</button>
                         </div>
                     </div>
 
-                    <!-- Screen Widgets: Clock/Date & Scrolling Ticker + Wake Lock -->
-                    <div class="space-y-2.5 pt-2 border-t border-zinc-800/80">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <label class="text-xs font-medium text-zinc-300 flex items-center gap-1.5">
-                                <i data-lucide="layout-template" class="w-4 h-4 text-sky-400"></i>
-                                <span>วิดเจ็ตบนหน้าจอเต็มจอ & ป้องกันจอดับ (Wake Lock)</span>
-                            </label>
-                            <span id="wakelock-status-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">ป้องกันจอดับ: พร้อมทำงาน</span>
+                    <!-- Widgets & Wake Lock -->
+                    <div class="space-y-2 pt-2 border-t border-zinc-800/80">
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="text-xs font-medium text-zinc-400">วิดเจ็ตหน้าจอ (Clock / ข้อความวิ่ง) & ป้องกันจอดับ</label>
+                            <span id="wakelock-status-badge" class="text-[11px] text-emerald-400">ป้องกันจอดับ: พร้อมทำงาน</span>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <button type="button" id="btn-widget-clock" onclick="toggleClockWidget()" class="py-2 px-3 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 flex items-center justify-center gap-1.5 transition">
-                                <i data-lucide="clock" class="w-3.5 h-3.5 text-sky-400"></i>
+                            <button id="btn-widget-clock" type="button" onclick="toggleClockWidget()" class="py-2 px-3 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 flex items-center justify-center gap-1.5 transition">
+                                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
                                 <span id="lbl-widget-clock">นาฬิกา & วันที่มุมจอ: ปิด</span>
                             </button>
-                            <button type="button" id="btn-widget-ticker" onclick="toggleTickerWidget()" class="py-2 px-3 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 flex items-center justify-center gap-1.5 transition">
-                                <i data-lucide="megaphone" class="w-3.5 h-3.5 text-amber-400"></i>
+                            <button id="btn-widget-ticker" type="button" onclick="toggleTickerWidget()" class="py-2 px-3 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 flex items-center justify-center gap-1.5 transition">
+                                <i data-lucide="megaphone" class="w-3.5 h-3.5"></i>
                                 <span id="lbl-widget-ticker">แถบข้อความวิ่งด้านล่าง: ปิด</span>
                             </button>
                         </div>
                         <div id="ticker-input-row" class="hidden pt-1">
-                            <input id="widget-ticker-input" type="text" oninput="updateTickerText(this.value)" placeholder="พิมพ์ข้อความวิ่งประกาศด้านล่างจอ เช่น ยินดีต้อนรับ • โปรโมชันพิเศษวันนี้..." class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+                            <input id="widget-ticker-input" type="text" placeholder="พิมพ์ข้อความวิ่ง เช่น ยินดีต้อนรับ โปรโมชันลด 20% วันนี้เท่านั้น..." oninput="updateTickerText(this.value)" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
                         </div>
                     </div>
 
-                    <!-- Config Folder & Portable signage_config.json Manager -->
-                    <div class="space-y-2.5 pt-2 border-t border-zinc-800/80">
+                    <!-- Portable Config File -->
+                    <div class="space-y-2 pt-2 border-t border-zinc-800/80">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <label class="text-xs font-medium text-zinc-300 flex items-center gap-1.5">
-                                <i data-lucide="folder-cog" class="w-4 h-4 text-emerald-400"></i>
-                                <span>แฟ้มเก็บไฟล์ตั้งค่า (signage_config.json)</span>
-                            </label>
-                            <span id="config-folder-status" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">ค่าเริ่มต้น: แฟ้มเดียวกับไฟล์นี้</span>
+                            <label class="text-xs font-medium text-zinc-400">แฟ้มเก็บไฟล์ตั้งค่า (signage_config.json)</label>
+                            <span id="config-folder-status" class="text-[11px] text-zinc-500">ยังไม่ได้เลือกแฟ้ม</span>
                         </div>
-                        <p class="text-[11px] text-zinc-400 leading-relaxed">
-                            เลือกแฟ้มสำหรับสร้างและซิงก์ไฟล์ <span class="text-zinc-200 font-mono">signage_config.json</span> อัตโนมัติ หรือบันทึก/โหลดไฟล์ตั้งค่าเพื่อย้ายไปเครื่องอื่นโดยไม่ต้องตั้งค่าใหม่
-                        </p>
+                        <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+                            <input id="config-embed-media-checkbox" type="checkbox" checked class="w-4 h-4 rounded accent-blue-500">
+                            <span>ฝังรูปภาพและวิดีโอลงในไฟล์ signage_config.json ด้วย (สำหรับอัปขึ้น GitHub)</span>
+                        </label>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            <button type="button" onclick="chooseConfigFolder()" class="py-2 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition flex items-center justify-center gap-1.5">
-                                <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
-                                <span>เลือก/สร้างแฟ้มเก็บ Config</span>
+                            <button type="button" onclick="chooseConfigFolder()" class="py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-200 flex items-center justify-center gap-1.5 transition">
+                                <i data-lucide="folder-open" class="w-3.5 h-3.5 text-amber-400"></i>
+                                <span>เลือกแฟ้มเก็บ Config</span>
                             </button>
-                            <button type="button" onclick="exportConfigFile()" class="py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 text-xs font-medium transition flex items-center justify-center gap-1.5">
+                            <button type="button" onclick="exportConfigFile()" class="py-2 px-3 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-xs font-semibold text-blue-300 flex items-center justify-center gap-1.5 transition">
                                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
                                 <span>บันทึกไฟล์ Config</span>
                             </button>
-                            <label class="py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 text-xs font-medium transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <label class="py-2 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-xs font-semibold text-emerald-300 flex items-center justify-center gap-1.5 cursor-pointer transition">
                                 <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                                 <span>โหลดไฟล์ Config</span>
-                                <input type="file" id="import-config-input" accept=".json,application/json" class="hidden" onchange="handleImportConfigFile(event)">
+                                <input type="file" accept=".json,application/json" class="hidden" onchange="handleImportConfigFile(event)">
                             </label>
                         </div>
                     </div>
                 </div>
 
-                <!-- 4. Background Music & Video Audio Mode Card -->
+                <!-- 4. Background Music Card -->
                 <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-4">
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <h2 class="text-sm font-semibold text-zinc-200 flex items-center gap-2">
-                            <i data-lucide="music" class="w-4 h-4 text-amber-400"></i>
-                            <span>4. ระบบเสียง & เพลงพื้นหลัง (Background Music)</span>
+                            <i data-lucide="music" class="w-4 h-4 text-pink-400"></i>
+                            <span>4. ระบบเสียงและเพลงพื้นหลัง (BGM)</span>
                         </h2>
                         <span id="bgm-active-status-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">ใช้เสียงจากวิดีโอ</span>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <button onclick="setAudioSourceMode('video', this)" data-audiomode="video" class="audio-mode-btn py-2.5 px-3 rounded-xl border border-blue-500 bg-blue-600/20 text-xs font-semibold text-blue-300 flex items-center justify-center gap-2 transition">
-                            <i data-lucide="film" class="w-4 h-4"></i>
-                            <span>ใช้เสียงจากไฟล์วิดีโอ</span>
-                        </button>
-                        <button onclick="setAudioSourceMode('bgm', this)" data-audiomode="bgm" class="audio-mode-btn py-2.5 px-3 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 flex items-center justify-center gap-2 transition">
-                            <i data-lucide="repeat" class="w-4 h-4"></i>
-                            <span>สลับใช้เพลงพื้นหลังวนซ้ำตลอด</span>
-                        </button>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" data-audiomode="video" onclick="setAudioSourceMode('video', this)" class="audio-mode-btn py-2 px-3 rounded-xl border border-blue-500 bg-blue-600/20 text-blue-300 text-xs font-semibold transition">ใช้เสียงจากวิดีโอ</button>
+                        <button type="button" data-audiomode="bgm" onclick="setAudioSourceMode('bgm', this)" class="audio-mode-btn py-2 px-3 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-zinc-300 text-xs font-medium transition">เพลงพื้นหลังวนซ้ำตลอด</button>
                     </div>
 
-                    <!-- BGM Playback Order (Sequential / Random) & Continuous Loop -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                        <div class="grid grid-cols-2 gap-1.5">
-                            <button type="button" onclick="setBgmPlaybackOrder('sequential', this)" data-bgmorder="sequential" class="bgm-order-btn py-2 px-2.5 rounded-xl border border-blue-500 bg-blue-600/20 text-xs font-semibold text-blue-300 flex items-center justify-center gap-1.5 transition">
-                                <i data-lucide="list-ordered" class="w-3.5 h-3.5"></i>
-                                <span>เรียงลำดับ</span>
-                            </button>
-                            <button type="button" onclick="setBgmPlaybackOrder('random', this)" data-bgmorder="random" class="bgm-order-btn py-2 px-2.5 rounded-xl border border-zinc-700 bg-zinc-950/60 hover:bg-zinc-800 text-xs font-medium text-zinc-300 flex items-center justify-center gap-1.5 transition">
-                                <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
-                                <span>สุ่มเพลง</span>
-                            </button>
-                        </div>
-
-                        <button type="button" id="bgm-loop-toggle-btn" onclick="toggleBgmContinuousLoop()" class="py-2 px-3 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-xs font-semibold text-emerald-300 flex items-center justify-center gap-1.5 transition">
-                            <i data-lucide="infinity" class="w-4 h-4"></i>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" data-bgmorder="sequential" onclick="setBgmPlaybackOrder('sequential', this)" class="bgm-order-btn py-2 px-2 rounded-xl border border-blue-500 bg-blue-600/20 text-blue-300 text-xs font-semibold transition">เรียงลำดับ</button>
+                        <button type="button" data-bgmorder="random" onclick="setBgmPlaybackOrder('random', this)" class="bgm-order-btn py-2 px-2 rounded-xl border border-zinc-700 bg-zinc-950/60 text-zinc-300 text-xs font-medium transition">สุ่มเพลง</button>
+                        <button id="bgm-loop-toggle-btn" type="button" onclick="toggleBgmContinuousLoop()" class="py-2 px-2 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-xs font-semibold text-emerald-300 flex items-center justify-center gap-1 transition">
                             <span id="bgm-loop-toggle-label">วนซ้ำไปเรื่อยๆ: เปิด</span>
                         </button>
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <div class="flex items-center gap-2 flex-1 min-w-[180px]">
-                            <i data-lucide="volume-2" class="w-4 h-4 text-zinc-400 shrink-0"></i>
-                            <input id="bgm-volume-slider" type="range" min="0" max="100" value="70" oninput="setBgmVolume(this.value)" class="w-full accent-blue-500 cursor-pointer">
-                            <span id="bgm-volume-label" class="text-xs text-zinc-300 w-9 text-right">70%</span>
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                            <button id="bgm-test-btn" onclick="toggleBgmPreviewTest()" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-200 flex items-center gap-1.5 transition">
-                                <i id="bgm-test-icon" data-lucide="play" class="w-3.5 h-3.5 text-emerald-400"></i>
-                                <span id="bgm-test-text">ทดลองฟัง</span>
-                            </button>
-
-                            <label class="px-3 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-xs font-semibold text-blue-300 flex items-center gap-1.5 cursor-pointer transition">
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                                <span>เพิ่มเพลง (.mp3/.wav/.mp4)</span>
-                                <input id="bgm-file-input" type="file" accept="audio/*,video/*" multiple class="hidden" onchange="handleBgmFilesUpload(event)">
-                            </label>
-                        </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs text-zinc-400 shrink-0">ระดับเสียง</span>
+                        <input id="bgm-volume-slider" type="range" min="0" max="100" value="70" oninput="setBgmVolume(this.value)" class="flex-1 accent-blue-500">
+                        <span id="bgm-volume-label" class="text-xs font-mono text-zinc-200 w-9 text-right">70%</span>
                     </div>
 
-                    <div class="space-y-2 pt-2 border-t border-zinc-800/80">
-                        <div class="flex flex-col sm:flex-row gap-2 pb-1">
-                            <input id="bgm-youtube-input" type="url" placeholder="วางลิงก์เพลง YouTube เช่น https://www.youtube.com/watch?v=..." class="flex-1 bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-red-500">
-                            <button type="button" onclick="addYouTubeToBgmTracks()" class="px-3.5 py-2 rounded-xl bg-red-600/90 hover:bg-red-500 text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition active:scale-95 shrink-0">
-                                <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
-                                <span>เพิ่มเพลง YouTube</span>
-                            </button>
-                        </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <label class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-medium text-zinc-200 flex items-center justify-center gap-1.5 cursor-pointer transition shrink-0">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>เพิ่มเพลง</span>
+                            <input type="file" accept="audio/*,video/*" multiple class="hidden" onchange="handleBgmFilesUpload(event)">
+                        </label>
+                        <input id="bgm-youtube-input" type="url" placeholder="หรือวางลิงก์เพลง YouTube..." class="flex-1 bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-red-500">
+                        <button type="button" onclick="addYouTubeToBgmTracks()" class="px-3 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-300 text-xs font-semibold shrink-0 transition">+ YouTube</button>
+                        <button type="button" onclick="toggleBgmPreviewTest()" class="px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center justify-center gap-1 shrink-0 transition">
+                            <i id="bgm-test-icon" data-lucide="play" class="w-3.5 h-3.5"></i>
+                            <span id="bgm-test-text">ทดลองฟัง</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-1.5">
                         <div class="flex items-center justify-between">
-                            <label class="text-xs font-medium text-zinc-400">รายการเพลง & ไฟล์ .mp4 / .wav / YouTube ที่เพิ่มไว้ (ติ๊กเลือกเพื่อเล่นวนซ้ำ)</label>
-                            <span id="bgm-selected-count" class="text-[11px] text-amber-400">เลือก 0 เพลง</span>
+                            <span class="text-[11px] text-zinc-400">รายการเพลงพื้นหลัง</span>
+                            <span id="bgm-selected-count" class="text-[11px] text-emerald-400">เลือก 0 เพลง</span>
                         </div>
-                        <div id="bgm-tracks-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-1"></div>
+                        <div id="bgm-tracks-list" class="space-y-1.5 max-h-48 overflow-y-auto pr-1"></div>
                     </div>
                 </div>
-
             </div>
 
-            <!-- RIGHT COLUMN: LIVE RESIZED PREVIEW + UPLOADED GALLERY (5 Cols) -->
+            <!-- RIGHT COLUMN: LIVE PREVIEW, TEXT OVERLAY, EFFECTS & UPLOADED GALLERY (5 Cols) -->
             <div class="lg:col-span-5 space-y-5">
-
-                <!-- Live Preview & Download Card -->
-                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 sm:p-5 flex flex-col items-center space-y-4">
-                    <div class="w-full flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-1.5 min-w-0">
-                            <span class="text-xs font-semibold text-zinc-300 shrink-0">ตัวอย่าง:</span>
-                            <span id="preview-item-name" class="text-xs font-semibold text-blue-400 truncate">ยังไม่มีไฟล์</span>
-                            <button id="preview-rename-btn" onclick="renameCurrentPreviewItem()" class="hidden p-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white shrink-0 transition" title="เปลี่ยนชื่อรายการนี้">
-                                <i data-lucide="pencil" class="w-3 h-3"></i>
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="min-w-0 flex items-center gap-2">
+                            <span class="text-xs text-zinc-400 shrink-0">ตัวอย่าง:</span>
+                            <span id="preview-item-name" class="text-xs sm:text-sm font-semibold text-blue-400 truncate">ยังไม่มีไฟล์</span>
+                            <button id="preview-rename-btn" type="button" onclick="renameCurrentPreviewItem()" class="hidden p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition" title="เปลี่ยนชื่อ">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                             </button>
                         </div>
-                        <span id="preview-dim-label" class="text-xs text-zinc-400 font-mono shrink-0">720 × 1280 px</span>
+                        <span id="preview-dim-label" class="text-xs font-mono text-zinc-400 shrink-0">720 × 1280 px</span>
                     </div>
 
-                    <div id="preview-frame-wrapper" class="relative w-full max-w-[240px] aspect-[9/16] bg-black rounded-2xl overflow-hidden border-2 border-zinc-700 shadow-2xl flex items-center justify-center transition-all duration-300">
-                        <canvas id="resizer-canvas" class="w-full h-full object-contain"></canvas>
-                        <canvas id="preview-effect-canvas" class="hidden absolute inset-0 z-10 w-full h-full pointer-events-none"></canvas>
-                        <!-- Interactive Draggable & Resizable Text Box Handle on Preview -->
-                        <div id="preview-text-drag-box" class="hidden absolute z-20 cursor-move select-none touch-none border-2 border-dashed border-emerald-400/90 rounded-lg px-2 py-1 text-center font-bold leading-snug whitespace-pre-line shadow-lg" style="transform: translate(-50%, -50%);">
-                            <span id="preview-text-drag-content" class="pointer-events-none"></span>
-                            <div id="preview-text-resize-handle" class="absolute -right-2 -bottom-2 w-4 h-4 rounded-full bg-emerald-400 border-2 border-zinc-950 cursor-nwse-resize shadow" title="ลากเพื่อขยาย/ย่อกรอบข้อความ"></div>
-                        </div>
-                        <div id="resizer-processing-badge" class="hidden absolute inset-0 bg-black/75 backdrop-blur-sm flex flex-col items-center justify-center gap-2 p-4 text-center">
-                            <div class="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-                            <span class="text-xs font-medium text-white">กำลังประมวลผล...</span>
+                    <!-- Preview Canvas Wrapper -->
+                    <div class="flex justify-center">
+                        <div id="preview-frame-wrapper" class="relative w-full max-w-[240px] aspect-[9/16] bg-black rounded-2xl overflow-hidden border border-zinc-700 shadow-2xl touch-none">
+                            <canvas id="resizer-canvas" class="w-full h-full object-contain block"></canvas>
+                            <canvas id="preview-effect-canvas" class="hidden absolute inset-0 w-full h-full pointer-events-none"></canvas>
+                            <!-- Draggable & Resizable Text Overlay Box -->
+                            <div id="preview-text-drag-box" class="hidden absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1.5 rounded-xl font-bold text-center whitespace-pre-line cursor-move select-none border border-dashed border-emerald-400/70 shadow-lg z-20" style="left: 50%; top: 85%;">
+                                <span id="preview-text-drag-content"></span>
+                                <div id="preview-text-resize-handle" class="absolute -bottom-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-zinc-950 cursor-nwse-resize" title="ลากเพื่อย่อ/ขยาย"></div>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="w-full grid grid-cols-2 gap-2.5">
-                        <button id="btn-download-converted" onclick="exportAndDownloadMedia()" disabled class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40 disabled:pointer-events-none text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition active:scale-95">
-                            <i data-lucide="download" class="w-4 h-4 text-blue-400"></i>
+                    <!-- Download & Launch Buttons -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="btn-download-converted" type="button" disabled onclick="exportAndDownloadMedia()" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40 text-xs font-medium text-zinc-200 flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="download" class="w-4 h-4"></i>
                             <span id="btn-download-label">โหลดไฟล์นี้</span>
                         </button>
-
-                        <button id="btn-download-all-images" onclick="downloadAllImagesResized()" disabled class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40 disabled:pointer-events-none text-xs font-semibold text-emerald-300 flex items-center justify-center gap-1.5 transition active:scale-95">
+                        <button id="btn-download-all-images" type="button" disabled onclick="downloadAllImagesResized()" class="py-2.5 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 disabled:opacity-40 border border-emerald-500/40 text-xs font-semibold text-emerald-300 flex items-center justify-center gap-1.5 transition">
                             <i data-lucide="folder-down" class="w-4 h-4"></i>
                             <span>โหลดรูปทั้งหมด</span>
                         </button>
                     </div>
 
-                    <!-- Per-Item Custom Display Duration, Visual Effect & Text Overlay Control -->
-                    <div id="per-item-duration-card" class="hidden w-full bg-zinc-950/90 border border-zinc-800 rounded-xl p-3 space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-medium text-zinc-300 flex items-center gap-1.5">
-                                <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i>
-                                <span>ตั้งเวลาแสดงเฉพาะภาพ/รายการนี้</span>
-                            </span>
-                            <span id="item-custom-duration-badge" class="text-[11px] font-semibold text-amber-400">ค่าเริ่มต้น</span>
-                        </div>
-
-                        <div class="grid grid-cols-5 gap-1">
-                            <button type="button" onclick="setSelectedItemCustomDuration(null)" data-item-dur="default" class="item-dur-btn py-1.5 px-1 rounded-lg bg-blue-600 text-white text-[11px] font-medium transition">ปกติ</button>
-                            <button type="button" onclick="setSelectedItemCustomDuration(20)" data-item-dur="20" class="item-dur-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">20 วิ</button>
-                            <button type="button" onclick="setSelectedItemCustomDuration(30)" data-item-dur="30" class="item-dur-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">30 วิ</button>
-                            <button type="button" onclick="setSelectedItemCustomDuration(60)" data-item-dur="60" class="item-dur-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">1 นาที</button>
-                            <button type="button" onclick="setSelectedItemCustomDuration(180)" data-item-dur="180" class="item-dur-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">3 นาที</button>
-                        </div>
-
-                        <div class="flex items-center gap-2 pt-0.5">
-                            <input id="custom-item-seconds-input" type="number" min="1" max="3600" placeholder="ระบุวินาทีเอง เช่น 45" class="flex-1 bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
-                            <button type="button" onclick="applyCustomItemSecondsInput()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-semibold transition">
-                                ตั้งเวลา
-                            </button>
-                        </div>
-
-                        <!-- Per-Item Visual Effect Selector -->
-                        <div class="pt-2 border-t border-zinc-800/80 space-y-1.5">
+                    <!-- Per-Item Duration, Effect & Text Overlay Controls -->
+                    <div id="per-item-duration-card" class="hidden space-y-3 pt-3 border-t border-zinc-800">
+                        <div class="space-y-1.5">
                             <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-medium text-zinc-300 flex items-center gap-1.5">
-                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-400"></i>
-                                    <span>เอฟเฟกต์พิเศษเฉพาะภาพนี้</span>
-                                </span>
-                                <span id="item-effect-badge" class="text-[11px] font-semibold text-sky-400">ไม่มี</span>
+                                <span class="text-xs font-medium text-zinc-300">เวลาแสดงเฉพาะภาพนี้</span>
+                                <span id="item-custom-duration-badge" class="text-[11px] text-amber-300">ค่าเริ่มต้น</span>
+                            </div>
+                            <div class="grid grid-cols-5 gap-1">
+                                <button type="button" data-item-dur="default" onclick="setSelectedItemCustomDuration(null)" class="item-dur-btn py-1.5 px-1 rounded-lg bg-blue-600 text-white text-[11px] font-medium transition">ตามหลัก</button>
+                                <button type="button" data-item-dur="5" onclick="setSelectedItemCustomDuration(5)" class="item-dur-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">5วิ</button>
+                                <button type="button" data-item-dur="10" onclick="setSelectedItemCustomDuration(10)" class="item-dur-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">10วิ</button>
+                                <button type="button" data-item-dur="30" onclick="setSelectedItemCustomDuration(30)" class="item-dur-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">30วิ</button>
+                                <button type="button" data-item-dur="60" onclick="setSelectedItemCustomDuration(60)" class="item-dur-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">1น.</button>
+                            </div>
+                            <div class="flex gap-1.5 pt-1">
+                                <input id="custom-item-seconds-input" type="number" min="1" placeholder="กำหนดวินาทีเอง..." class="flex-1 bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-zinc-500">
+                                <button type="button" onclick="applyCustomItemSecondsInput()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-200">ใช้ค่า</button>
+                            </div>
+                        </div>
+
+                        <!-- Visual Effect -->
+                        <div class="space-y-1.5 pt-2 border-t border-zinc-800/80">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-zinc-300">เอฟเฟกต์ภาพ (Effect)</span>
+                                <span id="item-effect-badge" class="text-[11px] text-sky-400">ไม่มี</span>
                             </div>
                             <div class="grid grid-cols-4 gap-1">
-                                <button type="button" onclick="setSelectedItemEffect('none')" data-item-fx="none" class="item-fx-btn py-1.5 px-1 rounded-lg bg-blue-600 text-white text-[11px] font-semibold transition">ไม่มี</button>
-                                <button type="button" onclick="setSelectedItemEffect('snow')" data-item-fx="snow" class="item-fx-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">❄️ หิมะ</button>
-                                <button type="button" onclick="setSelectedItemEffect('sparkles')" data-item-fx="sparkles" class="item-fx-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">✨ ระยิบระยับ</button>
-                                <button type="button" onclick="setSelectedItemEffect('hearts')" data-item-fx="hearts" class="item-fx-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">💖 หัวใจลอย</button>
+                                <button type="button" data-item-fx="none" onclick="setSelectedItemEffect('none')" class="item-fx-btn py-1.5 px-1 rounded-lg bg-blue-600 text-white text-[11px] font-semibold transition">ไม่มี</button>
+                                <button type="button" data-item-fx="snow" onclick="setSelectedItemEffect('snow')" class="item-fx-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">หิมะ</button>
+                                <button type="button" data-item-fx="sparkles" onclick="setSelectedItemEffect('sparkles')" class="item-fx-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">ระยิบ</button>
+                                <button type="button" data-item-fx="hearts" onclick="setSelectedItemEffect('hearts')" class="item-fx-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">หัวใจ</button>
                             </div>
-                            <!-- Effect Size & Opacity Controls -->
-                            <div id="item-effect-adjust-row" class="hidden grid-cols-1 sm:grid-cols-2 gap-2 pt-1.5">
-                                <div class="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1">
-                                    <span class="text-[10px] text-zinc-400">ขนาดเอฟเฟกต์:</span>
+                            <div id="item-effect-adjust-row" class="hidden grid-cols-2 gap-2 pt-1">
+                                <div class="flex items-center justify-between bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1">
+                                    <span class="text-[10px] text-zinc-400">ขนาด:</span>
                                     <div class="flex items-center gap-1">
-                                        <button type="button" onclick="adjustSelectedItemEffectSize(-0.25)" class="w-6 h-6 rounded bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">−</button>
-                                        <span id="item-effect-size-label" class="text-[11px] font-semibold text-sky-300 w-9 text-center">100%</span>
-                                        <button type="button" onclick="adjustSelectedItemEffectSize(0.25)" class="w-6 h-6 rounded bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">+</button>
+                                        <button type="button" onclick="adjustSelectedItemEffectSize(-0.2)" class="w-5 h-5 rounded bg-zinc-800 text-white text-xs">-</button>
+                                        <span id="item-effect-size-label" class="text-[10px] font-mono text-zinc-200">100%</span>
+                                        <button type="button" onclick="adjustSelectedItemEffectSize(0.2)" class="w-5 h-5 rounded bg-zinc-800 text-white text-xs">+</button>
                                     </div>
                                 </div>
-                                <div class="flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1">
-                                    <span class="text-[10px] text-zinc-400 shrink-0">เข้ม/จาง:</span>
-                                    <input id="item-effect-opacity-slider" type="range" min="15" max="100" value="85" oninput="setSelectedItemEffectOpacity(this.value)" class="w-full accent-sky-400 cursor-pointer">
-                                    <span id="item-effect-opacity-label" class="text-[10px] text-sky-300 w-7 text-right">85%</span>
+                                <div class="flex items-center gap-1.5 bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1">
+                                    <input id="item-effect-opacity-slider" type="range" min="15" max="100" value="85" oninput="setSelectedItemEffectOpacity(this.value)" class="flex-1 accent-sky-500">
+                                    <span id="item-effect-opacity-label" class="text-[10px] font-mono text-zinc-200">85%</span>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Per-Item Custom Text Overlay Box -->
-                        <div class="pt-2 border-t border-zinc-800/80 space-y-2">
+                        <!-- Text Overlay -->
+                        <div class="space-y-2 pt-2 border-t border-zinc-800/80">
                             <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-medium text-zinc-300 flex items-center gap-1.5">
-                                    <i data-lucide="type" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                <span class="text-xs font-medium text-emerald-400 flex items-center gap-1.5">
+                                    <span class="font-bold">T</span>
                                     <span>กล่องข้อความในภาพ (Text Overlay)</span>
                                 </span>
-                                <button type="button" onclick="clearSelectedItemTextOverlay()" class="text-[11px] text-zinc-400 hover:text-red-400 transition">ล้างข้อความ</button>
+                                <button type="button" onclick="clearSelectedItemTextOverlay()" class="text-[11px] text-zinc-400 hover:text-red-400">ล้างข้อความ</button>
                             </div>
-                            <textarea id="item-text-overlay-input" rows="2" oninput="updateSelectedItemTextOverlay()" placeholder="พิมพ์ข้อความที่จะแสดงบนภาพนี้..." class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500 resize-none"></textarea>
+                            <textarea id="item-text-overlay-input" rows="2" placeholder="พิมพ์ข้อความที่จะแสดงบนภาพนี้..." oninput="updateSelectedItemTextOverlay()" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500"></textarea>
 
-                            <!-- Text Size & Opacity Controls -->
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <div class="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1">
-                                    <span class="text-[10px] text-zinc-400">ขนาดอักษร:</span>
-                                    <div class="flex items-center gap-1">
-                                        <button type="button" onclick="adjustSelectedItemTextSize(-0.15)" class="w-6 h-6 rounded bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">−</button>
-                                        <span id="item-text-size-label" class="text-[11px] font-semibold text-emerald-300 w-9 text-center">100%</span>
-                                        <button type="button" onclick="adjustSelectedItemTextSize(0.15)" class="w-6 h-6 rounded bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">+</button>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="flex items-center justify-between bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-1.5">
+                                    <span class="text-[11px] text-zinc-400">ขนาดอักษร:</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" onclick="adjustSelectedItemTextSize(-0.1)" class="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 text-white text-xs">-</button>
+                                        <span id="item-text-size-label" class="text-[11px] font-mono text-white">100%</span>
+                                        <button type="button" onclick="adjustSelectedItemTextSize(0.1)" class="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 text-white text-xs">+</button>
                                     </div>
                                 </div>
-                                <div class="flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1">
-                                    <span class="text-[10px] text-zinc-400 shrink-0">เข้ม/จาง:</span>
-                                    <input id="item-text-opacity-slider" type="range" min="20" max="100" value="100" oninput="setSelectedItemTextOpacity(this.value)" class="w-full accent-emerald-400 cursor-pointer">
-                                    <span id="item-text-opacity-label" class="text-[10px] text-emerald-300 w-7 text-right">100%</span>
+                                <div class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-1.5">
+                                    <span class="text-[11px] text-zinc-400 shrink-0">เข้ม/จาง:</span>
+                                    <input id="item-text-opacity-slider" type="range" min="20" max="100" value="100" oninput="setSelectedItemTextOpacity(this.value)" class="flex-1 accent-emerald-500">
+                                    <span id="item-text-opacity-label" class="text-[10px] font-mono text-white">100%</span>
                                 </div>
                             </div>
 
-                            <!-- Text Animation Effect -->
                             <div class="grid grid-cols-4 gap-1">
-                                <button type="button" onclick="setSelectedItemTextEffect('none')" data-text-fx="none" class="text-fx-btn py-1.5 px-1 rounded-lg bg-blue-600 text-white text-[11px] font-semibold transition">ปกติ</button>
-                                <button type="button" onclick="setSelectedItemTextEffect('slide')" data-text-fx="slide" class="text-fx-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">สไลด์เข้า</button>
-                                <button type="button" onclick="setSelectedItemTextEffect('typewriter')" data-text-fx="typewriter" class="text-fx-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">ตัวพิมพ์</button>
-                                <button type="button" onclick="setSelectedItemTextEffect('fade')" data-text-fx="fade" class="text-fx-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">จางเข้า</button>
+                                <button type="button" data-text-fx="none" onclick="setSelectedItemTextEffect('none')" class="text-fx-btn py-1.5 px-1 rounded-lg bg-blue-600 text-white text-[11px] font-semibold transition">ปกติ</button>
+                                <button type="button" data-text-fx="slide" onclick="setSelectedItemTextEffect('slide')" class="text-fx-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">สไลด์เข้า</button>
+                                <button type="button" data-text-fx="typewriter" onclick="setSelectedItemTextEffect('typewriter')" class="text-fx-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">ตัวพิมพ์</button>
+                                <button type="button" data-text-fx="fade" onclick="setSelectedItemTextEffect('fade')" class="text-fx-btn py-1.5 px-1 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[11px] font-medium transition">จางเข้า</button>
                             </div>
 
-                            <!-- Text Animation Speed Control -->
-                            <div id="item-text-speed-row" class="hidden items-center justify-between bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1">
-                                <span class="text-[10px] text-zinc-400">ความไวเอฟเฟกต์ข้อความ:</span>
-                                <div class="flex items-center gap-1">
-                                    <button type="button" onclick="setSelectedItemTextSpeed(0.5)" data-text-spd="0.5" class="text-spd-btn px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[10px] font-medium transition">ช้า</button>
-                                    <button type="button" onclick="setSelectedItemTextSpeed(1.0)" data-text-spd="1" class="text-spd-btn px-2 py-0.5 rounded bg-blue-600 text-white text-[10px] font-semibold transition">ปกติ</button>
-                                    <button type="button" onclick="setSelectedItemTextSpeed(1.8)" data-text-spd="1.8" class="text-spd-btn px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[10px] font-medium transition">เร็ว</button>
-                                    <button type="button" onclick="setSelectedItemTextSpeed(3.0)" data-text-spd="3" class="text-spd-btn px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-[10px] font-medium transition">เร็วมาก</button>
+                            <div id="item-text-speed-row" class="hidden items-center justify-between gap-2 bg-zinc-950 border border-zinc-800 rounded-xl px-2.5 py-1.5">
+                                <span class="text-[11px] text-zinc-400">ความเร็วข้อความ:</span>
+                                <div class="flex gap-1">
+                                    <button type="button" data-text-spd="0.5" onclick="setSelectedItemTextSpeed(0.5)" class="text-spd-btn px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-[10px]">ช้า</button>
+                                    <button type="button" data-text-spd="1" onclick="setSelectedItemTextSpeed(1)" class="text-spd-btn px-2 py-0.5 rounded bg-blue-600 text-white text-[10px] font-semibold">ปกติ</button>
+                                    <button type="button" data-text-spd="1.8" onclick="setSelectedItemTextSpeed(1.8)" class="text-spd-btn px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-[10px]">เร็ว</button>
                                 </div>
                             </div>
 
-                            <!-- Text Position, Color & Background Box -->
-                            <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
-                                <div class="inline-flex rounded-lg bg-zinc-900 p-0.5 border border-zinc-800">
-                                    <button type="button" onclick="setSelectedItemTextPosition('top')" data-text-pos="top" class="text-pos-btn px-2 py-1 rounded text-[10px] text-zinc-400 hover:text-white">บน</button>
-                                    <button type="button" onclick="setSelectedItemTextPosition('center')" data-text-pos="center" class="text-pos-btn px-2 py-1 rounded text-[10px] text-zinc-400 hover:text-white">กลาง</button>
-                                    <button type="button" onclick="setSelectedItemTextPosition('bottom')" data-text-pos="bottom" class="text-pos-btn px-2 py-1 rounded text-[10px] bg-blue-600 text-white font-semibold">ล่าง</button>
-                                    <button type="button" onclick="setSelectedItemTextPosition('custom')" data-text-pos="custom" class="text-pos-btn px-2 py-1 rounded text-[10px] text-emerald-400 hover:text-emerald-300" title="ลากย้ายบนกรอบตัวอย่างได้อย่างอิสระ">ลากเอง</button>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="inline-flex rounded-lg bg-zinc-950 p-0.5 border border-zinc-800">
+                                    <button type="button" data-text-pos="top" onclick="setSelectedItemTextPosition('top')" class="text-pos-btn px-2 py-1 rounded text-[10px] text-zinc-400 hover:text-white">บน</button>
+                                    <button type="button" data-text-pos="center" onclick="setSelectedItemTextPosition('center')" class="text-pos-btn px-2 py-1 rounded text-[10px] text-zinc-400 hover:text-white">กลาง</button>
+                                    <button type="button" data-text-pos="bottom" onclick="setSelectedItemTextPosition('bottom')" class="text-pos-btn px-2 py-1 rounded text-[10px] bg-blue-600 text-white font-semibold">ล่าง</button>
+                                    <button type="button" data-text-pos="custom" onclick="setSelectedItemTextPosition('custom')" class="text-pos-btn px-2 py-1 rounded text-[10px] text-zinc-400 hover:text-white">ลากเอง</button>
                                 </div>
-
-                                <div class="flex items-center gap-1">
-                                    <button type="button" onclick="setSelectedItemTextColor('#ffffff')" class="w-5 h-5 rounded-full bg-white border border-zinc-600" title="สีขาว"></button>
-                                    <button type="button" onclick="setSelectedItemTextColor('#fde047')" class="w-5 h-5 rounded-full bg-yellow-300 border border-zinc-600" title="สีเหลืองทอง"></button>
-                                    <button type="button" onclick="setSelectedItemTextColor('#38bdf8')" class="w-5 h-5 rounded-full bg-sky-400 border border-zinc-600" title="สีฟ้า"></button>
-                                    <button type="button" onclick="setSelectedItemTextColor('#f472b6')" class="w-5 h-5 rounded-full bg-pink-400 border border-zinc-600" title="สีชมพู"></button>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="setSelectedItemTextColor('#ffffff')" class="w-4 h-4 rounded-full bg-white border border-zinc-600"></button>
+                                    <button type="button" onclick="setSelectedItemTextColor('#fde047')" class="w-4 h-4 rounded-full bg-yellow-300 border border-zinc-600"></button>
+                                    <button type="button" onclick="setSelectedItemTextColor('#38bdf8')" class="w-4 h-4 rounded-full bg-sky-400 border border-zinc-600"></button>
+                                    <button type="button" onclick="setSelectedItemTextColor('#f472b6')" class="w-4 h-4 rounded-full bg-pink-400 border border-zinc-600"></button>
                                 </div>
-
-                                <button type="button" id="btn-text-bg-toggle" onclick="toggleSelectedItemTextBg()" class="px-2 py-1 rounded-lg bg-zinc-800 border border-zinc-700 text-[10px] text-zinc-200">
-                                    กล่องพื้นหลัง: เปิด
-                                </button>
+                                <button id="btn-text-bg-toggle" type="button" onclick="toggleSelectedItemTextBg()" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] text-zinc-200">กล่องพื้นหลัง: เปิด</button>
                             </div>
-                            <p class="text-[10px] text-emerald-400/90">💡 ลากกล่องข้อความบนภาพตัวอย่างเพื่อย้ายไปมุมไหนก็ได้ และลากจุดสีเขียวขวาล่างเพื่อขยาย/ย่อกรอบ</p>
+                            <p class="text-[11px] text-emerald-400/90">💡 ลากกล่องข้อความบนภาพตัวอย่างเพื่อย้ายไปมุมไหนก็ได้ และลากจุดสีเขียวขวาล่างเพื่อขยาย/ย่อกรอบ</p>
                         </div>
                     </div>
 
-                    <!-- Download / YouTube Direct Link Bar -->
-                    <div id="direct-link-box" class="hidden w-full bg-zinc-950/90 border border-zinc-800 rounded-xl p-2.5 space-y-1.5">
-                        <div class="flex items-center justify-between text-[11px] text-zinc-400">
-                            <span id="direct-link-label">ลิงก์ดาวน์โหลด / ต้นฉบับ</span>
+                    <!-- Direct Link Box -->
+                    <div id="direct-link-box" class="hidden space-y-1.5 pt-2 border-t border-zinc-800">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] text-zinc-400">ลิงก์ดาวน์โหลด / ต้นฉบับ</span>
                             <div class="flex items-center gap-2">
-                                <button type="button" onclick="copyCurrentItemLink()" class="text-blue-400 hover:text-blue-300 font-medium flex items-center gap-1">
-                                    <i data-lucide="copy" class="w-3 h-3"></i>
-                                    <span>คัดลอกลิงก์</span>
-                                </button>
-                                <a id="direct-link-anchor" href="#" target="_blank" rel="noopener noreferrer" download class="text-emerald-400 hover:text-emerald-300 font-medium flex items-center gap-1">
-                                    <i data-lucide="external-link" class="w-3 h-3"></i>
-                                    <span>เปิดลิงก์</span>
-                                </a>
+                                <button type="button" onclick="copyCurrentItemLink()" class="text-[11px] text-blue-400 hover:text-blue-300">คัดลอกลิงก์</button>
+                                <a id="direct-link-anchor" href="#" target="_blank" class="text-[11px] text-emerald-400 hover:text-emerald-300">เปิดลิงก์</a>
                             </div>
                         </div>
-                        <input id="direct-link-input" type="text" readonly class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-[11px] text-zinc-300 font-mono focus:outline-none">
+                        <input id="direct-link-input" type="text" readonly class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-[11px] font-mono text-zinc-300">
                     </div>
 
-                    <button onclick="startScreensaver(state.previewIndex)" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition active:scale-95">
+                    <button type="button" onclick="startScreensaver()" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition active:scale-95">
                         <i data-lucide="maximize-2" class="w-4 h-4"></i>
                         <span>เปิดแสดงเต็มจอทั้งหมดทันที</span>
                     </button>
                 </div>
 
-                <!-- Uploaded Gallery Card -->
+                <!-- Uploaded Files Gallery & Playlist Card -->
                 <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-3">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between gap-2">
                         <div>
                             <h2 class="text-sm font-semibold text-zinc-200 flex items-center gap-2">
-                                <i data-lucide="gallery-vertical-end" class="w-4 h-4 text-blue-400"></i>
+                                <i data-lucide="layers" class="w-4 h-4 text-blue-400"></i>
                                 <span>รายการที่อัปโหลด (<span id="playlist-count">0</span>)</span>
                             </h2>
-                            <p class="text-[10px] text-zinc-500 mt-0.5">ลากวางการ์ดหรือกดปุ่ม ◀ ▶ เพื่อจัดเรียงลำดับการเล่น</p>
+                            <p class="text-[11px] text-zinc-500 mt-0.5">ลากวางการ์ดหรือกดปุ่ม ◀ ▶ เพื่อจัดเรียงลำดับการเล่น</p>
                         </div>
-                        <button onclick="clearPlaylist()" class="text-xs text-red-400 hover:text-red-300 transition">ลบทั้งหมด</button>
+                        <button type="button" onclick="clearPlaylist()" class="text-xs font-medium text-red-400 hover:text-red-300 transition shrink-0">
+                            ลบทั้งหมด
+                        </button>
                     </div>
-
-                    <div id="playlist-container" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-[360px] overflow-y-auto pr-1"></div>
+                    <div id="playlist-container" class="grid grid-cols-3 gap-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
                 </div>
             </div>
         </div>
     </main>
 
-    <!-- Hidden Source Elements for Resizer Canvas Processing -->
+    <!-- Hidden Helpers & Audio Players -->
     <img id="hidden-source-img" class="hidden" crossorigin="anonymous" alt="">
-    <video id="hidden-source-vid" class="hidden" playsinline muted loop crossorigin="anonymous"></video>
-    <audio id="bgm-audio-player" class="hidden" playsinline></audio>
-    <div id="bgm-youtube-container" class="fixed -left-[9999px] -top-[9999px] w-64 h-36 opacity-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <div id="bgm-youtube-player"></div>
-    </div>
+    <video id="hidden-source-vid" class="hidden" muted loop playsinline></video>
+    <audio id="bgm-audio-player" class="hidden"></audio>
+    <div id="bgm-youtube-player" class="fixed -left-[9999px] -top-[9999px] w-64 h-36 opacity-0 pointer-events-none"></div>
 
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-[99999] flex flex-col gap-2 pointer-events-none"></div>
 
     <script>
-        // ==================== STATE MANAGEMENT ====================
+        const SETTINGS_KEY = '1moby_signage_settings_v2';
+        const DB_NAME = '1moby_signage_db';
+        const STORE_NAME = 'media_items';
+        const CONFIG_HANDLE_STORE = 'config_handles';
+
+        let videoBgmEnabledMap = {};
+
         const state = {
-            detectedScreen: {
-                width: 720,
-                height: 1280
-            },
+            detectedScreen: { width: 1920, height: 1080 },
+            previewIndex: 0,
+            configDirHandle: null,
+            wakeLockSentinel: null,
+            presets: [],
+            activePresetId: null,
             resizer: {
                 targetWidth: 720,
                 targetHeight: 1280,
                 fitMode: 'cover',
-                fitScope: 'all', // 'all' | 'single'
-                fileType: null,
+                fitScope: 'all',
                 animFrameId: null
-            },
-            previewIndex: 0,
-            presets: [],
-            activePresetId: null,
-            bgm: {
-                mode: 'video',
-                order: 'sequential',
-                loop: true,
-                volume: 0.7,
-                tracks: [],
-                currentTrackIndex: 0,
-                isPreviewTesting: false
             },
             widgets: {
                 showClock: false,
                 showTicker: false,
-                tickerText: 'ยินดีต้อนรับสู่ 1Moby Digital Signage'
+                tickerText: ''
             },
-            wakeLockSentinel: null,
             screensaver: {
                 playlist: [],
                 currentIndex: 0,
@@ -1117,11 +1036,20 @@
                 order: 'sequential',
                 slideDuration: 15,
                 transitionEffect: 'fade',
-                slideTimerId: null,
                 autoHideSeconds: 3,
                 autoHideRemaining: 3,
                 autoHideIntervalId: null,
+                slideTimerId: null,
                 uiHidden: false
+            },
+            bgm: {
+                mode: 'video',
+                order: 'sequential',
+                loop: true,
+                volume: 0.7,
+                tracks: [],
+                currentTrackIndex: 0,
+                isPreviewTesting: false
             },
             security: {
                 lockType: 'pin',
@@ -1135,16 +1063,8 @@
                 patternPointer: null,
                 autoReturnIntervalId: null,
                 autoReturnRemaining: 30
-            },
-            configDirHandle: null
+            }
         };
-
-        // ==================== PERSISTENT STORAGE (INDEXEDDB + LOCALSTORAGE + PORTABLE CONFIG) ====================
-        const DB_NAME = 'VerticalSignageDB_v1';
-        const STORE_NAME = 'mediaItems';
-        const CONFIG_HANDLE_STORE = 'configHandles';
-        const SETTINGS_KEY = 'vertical_signage_settings_v2';
-        let videoBgmEnabledMap = {};
 
         function openMediaDB() {
             return new Promise((resolve, reject) => {
@@ -1161,6 +1081,190 @@
                 request.onsuccess = () => resolve(request.result);
                 request.onerror = () => reject(request.error);
             });
+        }
+
+        function blobToDataUrl(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result);
+                reader.onerror = () => reject(reader.error);
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        async function dataUrlToBlob(dataUrl) {
+            const res = await fetch(dataUrl);
+            return await res.blob();
+        }
+
+        async function buildPortableConfigObject(includeMedia = false) {
+            const mediaItemsMeta = [];
+            for (const item of state.screensaver.playlist) {
+                const meta = {
+                    id: item.id,
+                    name: item.name,
+                    type: item.type,
+                    videoId: item.videoId || null,
+                    url: item.type === 'youtube' ? item.url : null,
+                    customDuration: item.customDuration || null,
+                    customFitMode: item.customFitMode || null,
+                    effect: item.effect || 'none',
+                    effectScale: item.effectScale || 1.0,
+                    effectOpacity: typeof item.effectOpacity === 'number' ? item.effectOpacity : 0.85,
+                    textOverlay: item.textOverlay || null
+                };
+                if (includeMedia && (item.type === 'image' || item.type === 'video') && item.blob) {
+                    try {
+                        meta.dataUrl = await blobToDataUrl(item.blob);
+                        meta.mimeType = item.blob.type || (item.type === 'video' ? 'video/mp4' : 'image/jpeg');
+                    } catch (e) {
+                        console.warn('Embed media skipped for:', item.name, e);
+                    }
+                }
+                mediaItemsMeta.push(meta);
+            }
+
+            return {
+                version: 4,
+                updatedAt: new Date().toISOString(),
+                includesEmbeddedMedia: includeMedia,
+                settings: {
+                    ...captureCurrentSettingsSnapshot(),
+                    lockType: state.security.lockType,
+                    pinCode: state.security.pinCode
+                },
+                presets: state.presets,
+                activePresetId: state.activePresetId,
+                mediaItemsMeta,
+                bgmYouTubeTracks: state.bgm.tracks
+                    .filter(t => t.sourceType === 'youtube')
+                    .map(t => ({
+                        id: t.id,
+                        name: t.name,
+                        videoId: t.videoId,
+                        url: t.url,
+                        enabled: t.enabled !== false
+                    }))
+            };
+        }
+
+        async function applyPortableConfigObject(cfg) {
+            if (!cfg || typeof cfg !== 'object') return;
+            const s = cfg.settings || cfg;
+            applySettingsSnapshot(s);
+            if (s.lockType) state.security.lockType = s.lockType;
+            if (s.pinCode !== undefined) {
+                state.security.pinCode = s.pinCode ? String(s.pinCode) : null;
+                state.security.isLocked = Boolean(state.security.pinCode);
+            }
+            if (Array.isArray(cfg.presets)) {
+                state.presets = cfg.presets;
+            }
+            if (cfg.activePresetId !== undefined) {
+                state.activePresetId = cfg.activePresetId;
+            }
+
+            if (Array.isArray(cfg.mediaItemsMeta)) {
+                for (const meta of cfg.mediaItemsMeta) {
+                    const existing = state.screensaver.playlist.find(m => m.id === meta.id || m.name === meta.name);
+                    if (existing) {
+                        existing.customDuration = meta.customDuration || null;
+                        existing.customFitMode = meta.customFitMode || null;
+                        existing.effect = meta.effect || 'none';
+                        existing.effectScale = meta.effectScale || 1.0;
+                        existing.effectOpacity = typeof meta.effectOpacity === 'number' ? meta.effectOpacity : 0.85;
+                        if (meta.textOverlay) existing.textOverlay = meta.textOverlay;
+                        if (meta.dataUrl && !existing.blob) {
+                            try {
+                                const blob = await dataUrlToBlob(meta.dataUrl);
+                                existing.blob = blob;
+                                existing.url = URL.createObjectURL(blob);
+                            } catch (e) {}
+                        }
+                    } else if (meta.type === 'youtube' && meta.videoId) {
+                        state.screensaver.playlist.push({
+                            id: meta.id || ('yt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+                            name: meta.name || `YouTube (${meta.videoId})`,
+                            type: 'youtube',
+                            videoId: meta.videoId,
+                            url: meta.url || `https://www.youtube.com/watch?v=${meta.videoId}`,
+                            customDuration: meta.customDuration || null,
+                            customFitMode: meta.customFitMode || null,
+                            effect: meta.effect || 'none',
+                            effectScale: meta.effectScale || 1.0,
+                            effectOpacity: typeof meta.effectOpacity === 'number' ? meta.effectOpacity : 0.85,
+                            textOverlay: meta.textOverlay || { text: '', effect: 'none', speed: 1.0, position: 'bottom', color: '#ffffff', showBg: true, sizeScale: 1.0, opacity: 1.0 }
+                        });
+                    } else if ((meta.type === 'image' || meta.type === 'video') && meta.dataUrl) {
+                        try {
+                            const blob = await dataUrlToBlob(meta.dataUrl);
+                            state.screensaver.playlist.push({
+                                id: meta.id || ('media-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+                                name: meta.name || (meta.type === 'video' ? 'วิดีโอ' : 'รูปภาพ'),
+                                type: meta.type,
+                                blob,
+                                url: URL.createObjectURL(blob),
+                                customDuration: meta.customDuration || null,
+                                customFitMode: meta.customFitMode || null,
+                                effect: meta.effect || 'none',
+                                effectScale: meta.effectScale || 1.0,
+                                effectOpacity: typeof meta.effectOpacity === 'number' ? meta.effectOpacity : 0.85,
+                                textOverlay: meta.textOverlay || { text: '', effect: 'none', speed: 1.0, position: 'bottom', color: '#ffffff', showBg: true, sizeScale: 1.0, opacity: 1.0 }
+                            });
+                        } catch (e) {
+                            console.warn('Restore embedded media failed:', meta.name, e);
+                        }
+                    }
+                }
+                syncUploadedVideosToBgmTracks();
+            }
+
+            if (Array.isArray(cfg.bgmYouTubeTracks)) {
+                cfg.bgmYouTubeTracks.forEach(yt => {
+                    const exists = state.bgm.tracks.some(t => t.sourceType === 'youtube' && t.videoId === yt.videoId);
+                    if (!exists && yt.videoId) {
+                        state.bgm.tracks.unshift({
+                            id: yt.id || ('bgm-yt-' + Date.now()),
+                            name: yt.name || `เพลง YouTube (${yt.videoId})`,
+                            sourceType: 'youtube',
+                            videoId: yt.videoId,
+                            url: yt.url || `https://www.youtube.com/watch?v=${yt.videoId}`,
+                            enabled: yt.enabled !== false
+                        });
+                    }
+                });
+            }
+        }
+
+        async function syncConfigToSelectedFolder() {
+            if (!state.configDirHandle) return;
+            try {
+                const includeMedia = Boolean(document.getElementById('config-embed-media-checkbox')?.checked);
+                const fileHandle = await state.configDirHandle.getFileHandle('signage_config.json', { create: true });
+                const writable = await fileHandle.createWritable();
+                const cfgObj = await buildPortableConfigObject(includeMedia);
+                await writable.write(JSON.stringify(cfgObj));
+                await writable.close();
+            } catch (err) {
+                console.warn('Folder config write skipped:', err);
+            }
+        }
+
+        async function exportConfigFile() {
+            const includeMedia = Boolean(document.getElementById('config-embed-media-checkbox')?.checked);
+            if (includeMedia && state.screensaver.playlist.some(i => i.type === 'image' || i.type === 'video')) {
+                showToast('กำลังแปลงและฝังรูปภาพ/วิดีโอลงไฟล์ Config...', 'info');
+            }
+            const cfgObj = await buildPortableConfigObject(includeMedia);
+            const jsonStr = JSON.stringify(cfgObj);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'signage_config.json';
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast(includeMedia ? 'บันทึกไฟล์ signage_config.json (พร้อมรูปภาพและวิดีโอ) เรียบร้อยแล้ว' : 'บันทึกไฟล์ signage_config.json เรียบร้อยแล้ว', 'success');
         }
 
         // ==================== ALBUMS / PRESETS MANAGER ====================
@@ -1301,7 +1405,7 @@
 
             if (!url) {
                 if (window.location.protocol.startsWith('http')) {
-                    url = `${window.location.origin}/signage_config.json`;
+                    url = new URL('signage_config.json', window.location.href).href;
                 } else {
                     showToast('กรุณากรอก IP หรือ URL ของเครื่อง Host เช่น http://192.168.1.10:8000/signage_config.json', 'error');
                     input?.focus();
@@ -1889,7 +1993,7 @@
                 if (savedHostUrl) {
                     hostInput.value = savedHostUrl;
                 } else if (window.location.protocol.startsWith('http')) {
-                    hostInput.value = `${window.location.origin}/signage_config.json`;
+                    hostInput.value = new URL('signage_config.json', window.location.href).href;
                 }
             }
 
