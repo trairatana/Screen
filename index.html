@@ -1448,115 +1448,6 @@
             }
         }
 
-        function buildPortableConfigObject() {
-            return {
-                version: 3,
-                updatedAt: new Date().toISOString(),
-                settings: {
-                    ...captureCurrentSettingsSnapshot(),
-                    lockType: state.security.lockType,
-                    pinCode: state.security.pinCode
-                },
-                presets: state.presets,
-                activePresetId: state.activePresetId,
-                mediaItemsMeta: state.screensaver.playlist.map(item => ({
-                    id: item.id,
-                    name: item.name,
-                    type: item.type,
-                    videoId: item.videoId || null,
-                    url: item.type === 'youtube' ? item.url : null,
-                    customDuration: item.customDuration || null,
-                    customFitMode: item.customFitMode || null,
-                    effect: item.effect || 'none',
-                    effectScale: item.effectScale || 1.0,
-                    effectOpacity: typeof item.effectOpacity === 'number' ? item.effectOpacity : 0.85,
-                    textOverlay: item.textOverlay || null
-                })),
-                bgmYouTubeTracks: state.bgm.tracks
-                    .filter(t => t.sourceType === 'youtube')
-                    .map(t => ({
-                        id: t.id,
-                        name: t.name,
-                        videoId: t.videoId,
-                        url: t.url,
-                        enabled: t.enabled !== false
-                    }))
-            };
-        }
-
-        async function applyPortableConfigObject(cfg) {
-            if (!cfg || typeof cfg !== 'object') return;
-            const s = cfg.settings || cfg;
-            applySettingsSnapshot(s);
-            if (s.lockType) state.security.lockType = s.lockType;
-            if (s.pinCode !== undefined) {
-                state.security.pinCode = s.pinCode ? String(s.pinCode) : null;
-                state.security.isLocked = Boolean(state.security.pinCode);
-            }
-            if (Array.isArray(cfg.presets)) {
-                state.presets = cfg.presets;
-            }
-            if (cfg.activePresetId !== undefined) {
-                state.activePresetId = cfg.activePresetId;
-            }
-
-            if (Array.isArray(cfg.mediaItemsMeta)) {
-                cfg.mediaItemsMeta.forEach(meta => {
-                    const existing = state.screensaver.playlist.find(m => m.id === meta.id || m.name === meta.name);
-                    if (existing) {
-                        existing.customDuration = meta.customDuration || null;
-                        existing.customFitMode = meta.customFitMode || null;
-                        existing.effect = meta.effect || 'none';
-                        existing.effectScale = meta.effectScale || 1.0;
-                        existing.effectOpacity = typeof meta.effectOpacity === 'number' ? meta.effectOpacity : 0.85;
-                        if (meta.textOverlay) existing.textOverlay = meta.textOverlay;
-                    } else if (meta.type === 'youtube' && meta.videoId) {
-                        state.screensaver.playlist.push({
-                            id: meta.id || ('yt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
-                            name: meta.name || `YouTube (${meta.videoId})`,
-                            type: 'youtube',
-                            videoId: meta.videoId,
-                            url: meta.url || `https://www.youtube.com/watch?v=${meta.videoId}`,
-                            customDuration: meta.customDuration || null,
-                            customFitMode: meta.customFitMode || null,
-                            effect: meta.effect || 'none',
-                            effectScale: meta.effectScale || 1.0,
-                            effectOpacity: typeof meta.effectOpacity === 'number' ? meta.effectOpacity : 0.85,
-                            textOverlay: meta.textOverlay || { text: '', effect: 'none', speed: 1.0, position: 'bottom', color: '#ffffff', showBg: true, sizeScale: 1.0, opacity: 1.0 }
-                        });
-                    }
-                });
-            }
-
-            if (Array.isArray(cfg.bgmYouTubeTracks)) {
-                cfg.bgmYouTubeTracks.forEach(yt => {
-                    const exists = state.bgm.tracks.some(t => t.sourceType === 'youtube' && t.videoId === yt.videoId);
-                    if (!exists && yt.videoId) {
-                        state.bgm.tracks.unshift({
-                            id: yt.id || ('bgm-yt-' + Date.now()),
-                            name: yt.name || `เพลง YouTube (${yt.videoId})`,
-                            sourceType: 'youtube',
-                            videoId: yt.videoId,
-                            url: yt.url || `https://www.youtube.com/watch?v=${yt.videoId}`,
-                            enabled: yt.enabled !== false
-                        });
-                    }
-                });
-            }
-        }
-
-        async function syncConfigToSelectedFolder() {
-            if (!state.configDirHandle) return;
-            try {
-                const fileHandle = await state.configDirHandle.getFileHandle('signage_config.json', { create: true });
-                const writable = await fileHandle.createWritable();
-                await writable.write(JSON.stringify(buildPortableConfigObject(), null, 2));
-                await writable.close();
-            } catch (err) {
-                console.warn('Folder config write skipped:', err);
-            }
-        }
-
         async function chooseConfigFolder() {
             if (isPinActionBlocked()) return;
             if (typeof window.showDirectoryPicker !== 'function') {
@@ -1595,18 +1486,6 @@
                     showToast('ไม่สามารถเข้าถึงแฟ้มที่เลือกได้', 'error');
                 }
             }
-        }
-
-        function exportConfigFile() {
-            const jsonStr = JSON.stringify(buildPortableConfigObject(), null, 2);
-            const blob = new Blob([jsonStr], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'signage_config.json';
-            a.click();
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-            showToast('บันทึกไฟล์ signage_config.json เรียบร้อยแล้ว', 'success');
         }
 
         async function handleImportConfigFile(event) {
